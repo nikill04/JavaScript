@@ -1,0 +1,297 @@
+1) WHAT IS JAVASCRIPT AND WHERE IS IT COMMONLY USED?
+JavaScript is a high level programming language that is widely used to create interactive effects within web browsers.
+It is commonly used for developing both web & mobile applications.
+
+
+
+2) WHAT ARE TEMPLATE LITERALS IN JAVASCRIPT?
+Template literals are what you get when you combine Dollar Sign($), Curly Brackets({}) and Back Ticks(`). We need them just to make our coding lives easier.
+Ex: we have
+let a = 10;
+let b = 20;
+and now if we want to print their sum on console
+=> console.log("Sum of ", a, " and ", b, " is ", (a + b));  => This not so clean and requires quite a bit of work. Instead we use template literals.
+=> console.log(`Sum of ${a} and ${b} is ${a + b}`);
+
+=> Template literals are used to embed variables and expressions directly into a string make the code readable and flexible.
+
+
+
+3) WHAT IS HOISTING?
+Where variable and function declarations are moved or hoisted to the top of their containing scope(global or function scope) before their execution.
+It is of two types :
+1 - Variable Hoisting
+2 - Function Hoisting
+
+SCENARIO 1: "var" Hoisting
+Variables declared with "var" are hoisted to the top of their scope and initialized with "undefined".
+    Behavior: You can access the variable before the line where you wrote the declaration, but the value will be "undefined", not the assigned value.
+    Ex :
+    console.log(myVar); // Output: undefined (No error!)
+    var myVar = 10;
+    console.log(myVar); // Output: 10
+
+    How THE JS ENGINE SEES IT:
+    var myVar;  
+    console.log(myVar);
+    myVar = 10;
+    console.log(myVar);
+
+SCENARIO 2: "let" and "const" Hoisting
+variables decleared with "let" and "const" are technically hoisted, but they remain uninitialized.
+    Behavior: Accessing them before the declaration results in a "ReferenceError".
+    The TEMPORAL DEAD ZONE(TDZ) : The Temporal Dead Zone is the time period between when a scope starts (like the start of a function or block) and when a variable is officially declared in the code.
+
+    Even though the engine knows the variable exists (because of hoisting), it refuses to let you touch it until the code execution hits the line where you declared it.
+
+    The Timeline (Visualizing the Zone)
+    1 - Scope Entry "{": The TDZ begins here. The engine creates space for the variable but does not give it a value (not even undefined).
+    2 - The Dead Zone: Any lines of code between the "{" and the declaration are in the TDZ. If you try to access the variable here, you get a ReferenceError.
+    3 - Declaration Line: The TDZ ends here. The variable is initialized.
+    4 - Safe Zone: You can now use the variable.
+    Ex:
+    console.log(myLet); // Output: ReferenceError: Cannot access 'myLet' before initialization
+    let myLet = 20;
+
+    Even if a function is written above the declaration, if it is called while inside the TDZ, it will crash.
+    Ex:
+    {
+        // Function defined here, but uses 'value'
+        const func = () => console.log(value); 
+        // func(); // 🔴 ERROR: Calling this now crashes because 'value' is still in TDZ
+        let value = 10; // 🟢 TDZ for 'value' ends
+        func(); // ✅ Success: 'value' is accessible now
+    }
+
+    Summary
+        var: Hoisted + Initialized (undefined). No TDZ.
+        let/const: Hoisted + Uninitialized. Has TDZ.
+
+    Key Takeaway: The TDZ is a safety mechanism to prevent you from reading a variable that hasn't been given a value yet.
+
+Scenario 3: Function Hoisting
+Function hoisting behaves differently depending on how the function is defined.
+
+A. FUNCTION DECLARATIONS
+Function declarations are fully hoisted. This means the function's name and its body are moved to the top.
+
+    Behavior: You can call the function before you define it in the code.
+    Ex:
+    sayHello(); // Output: "Hello!"
+    function sayHello() {
+        console.log("Hello!");
+    }
+
+B. FUNCTION EXPRESSIONS
+If you assign a function to a variable (Function Expression), hoisting depends on the variable keyword (var, let, or const).
+
+    Using "var": The variable is hoisted and initialized to undefined. Trying to call it results in a TypeError (because undefined is not a function).
+
+    sayHi(); // Output: TypeError: sayHi is not a function
+
+    var sayHi = function() {
+    console.log("Hi!");
+    };
+
+    Using "let" or "const" (including Arrow Functions): The variable is in the Temporal Dead Zone. Trying to call it results in a ReferenceError.
+
+    sayBye(); // Output: ReferenceError
+
+    const sayBye = () => {
+        console.log("Bye!");
+    };
+
+SCENARIO 4: Precedence (Functions vs. Variables)
+What happens if you declare a function and a variable with the same name?
+Functions are hoisted before variables.
+Ex:
+
+console.log(typeof example); // Output: "function"
+var example = "I am a variable";
+function example() {
+  return "I am a function";
+}
+console.log(typeof example); // Output: "string" (because the assignment happened later)
+
+Explanation:
+1 - The function example is hoisted first.
+2 - The variable declaration var example is hoisted, but since the identifier example already exists (thanks to the function), the variable declaration is ignored.
+3 - During execution, the variable assignment example = "I am a variable" overwrites the function reference.
+
+
+
+4) SCOPE DIFFEREBCE BETWEEN "var", "let" and "const"
+Ex:
+if(true) {
+    var a = 10;
+    let b = 20;
+    const c = 30;
+}
+
+console.log(a);  // 10
+console.log(b);  // Reference Error
+console.log(c);  // Reference Error
+
+"let" and "const" have block scope meaning they are accessible only within the block in which they are declared(if block, or a for loop, etc.,)
+But the "var" has a function scope meaning it can be accessed globally. 
+Note* : If a "var" is declared inside a fuction, it can only be accessed within that function.
+Ex:
+function scope() {
+    var a = 10;
+}
+
+console.log(a); // Reference Error
+
+
+
+5) DATATYPES IN JAVASCRIPT:
+1 - PRIMITIVE
+2 - NON PRIMITIVE
+
+1 - PRIMITVE :
+    I- Number: It represents both integer and floating-point numbers. It also includes special values like Infinity, -Infinity, and Nan(Not-a-Number)[Even "Nan" is of type "Number"].
+        Ex :
+        let age = 25;
+        let price = 24.5849;
+        let infinite = Infinity;
+
+    II- String: It represents a sequence of characters, or a text. Strings can be created using single quotation marks('...'), double quotation marks("..."), or backticks(`...`).
+        Ex :
+        let name = "John";
+        let name1 = 'John";
+        let greeting = `Hello, ${name}!`;
+
+    III- Boolean: It represents a logical entity and it can have two values: 'true' or 'false'.
+        Ex :
+        let isAvailable = true;
+        let isCompleted = false;
+
+    (null and undefined => both indicates absence of an value).
+    IV- Undefined: It is default value provided to the variables that have been declared but not been assigned a value yet. It's more of a default state
+        Ex :
+        let result;
+        console.log(result);    
+
+    V- Null: It is commonly used when you have declared a variable but either you do not want to assign(intentional absence) it a value yet or it should not have a value at all.
+        Ex :
+        let response = null;
+        Ex :
+        let b = null;
+        console.log(b);
+        b = "Now assigned";
+        console.log(b);
+
+    VI- Symbol:
+
+    VII- BigInt: It is used for very large integers that exceed the limit of the "Number" data type. BigInt values are created by appending "n" to the end of an integer.
+        Ex :
+        let bigNumber = 1234567890123456789012345678901234567890n;
+
+2 - NON PRIMITIVE :
+    I- Object: It is a collection of key-values pairs. Objects can contain other objects, functions, and data types.
+        Ex :
+        let person = {
+            name: "John",
+            age: 30,
+            isStudent: false
+        };
+
+    II- Arrays: It is a list-like structure, used to store multiple values in an ordered fashion. Arrays in JavaScript are zero-indexed. The Elements stored in the array can be of any data type. But they all must belong to the same data type.
+        Ex :
+        let fruits = ["apple", "banana", "cherry"];
+
+    III- Function: It is a block of reusable code. In JS functions are treated as objects and can be assigned to variables, passed as arguments, or returend from other functions.
+        Ex :
+        function greet(name) {
+            return `Hello, ${name}`;
+        }
+
+
+
+6) WHAT IS AN ARRAY IN JS AND HOW DO YOU ACCESS IT'S ELEMENTS?
+Ex:
+let fruits = ["apple", "banana", "cherry"]; // Array literal syntax 
+// OR
+let numbers = new Array(10, 20, 30);
+
+You can also access them using "forEach" loop.
+Ex:
+fruits.forEach(fruit => console.log(fruit));
+
+
+
+7) DIFFERENCE BETWEEN "==" AND "==="
+"=="  => Equality operator
+"===" => Strict Equality operator
+console.log(5 == '5');   // true
+console.log(5 === '5');  // false
+
+The difference arises because double equal to performs type coercion which converts the string '5' to number 5, resulting the output being true. Whereas "===" does not perform type coercion.
+
+
+
+8) WHAT IS THE PURPOSE OF THE IS "NaN" FUNCTION?
+It is a special JS value that checks if a given value is not a Number. If the output cannot be coerced or converted into a number, then "isNaN" returns true.
+    Ex:
+    console.log(isNaN('hello'));
+    console.log(isNaN(NaN));
+    console.log(isNaN(undefined));
+    // These three outputs true.
+
+Although typeof "NaN" is "number", it is still treated as not a number.
+    
+    Ex: console.log(isNaN('123'));  // String 123 can be converted or coerced into number 123, resulting in false output, because it is a number. The same goes for an actual number as well.
+
+"null" is also treated as a "number" in JS.
+
+
+
+9) EXPLAIN THE USE OF THE "typeof" OPERATOR?
+It determines the data type of a given value or a variable and returns a string.
+
+
+
+10) WHAT IS SHADOWING?
+What is Shadowing?
+Shadowing happens when a variable in an inner scope has the same name as a variable in an outer scope. The inner variable "shadows" (hides) the outer one.
+
+1. LEGAL SHADOWING : Shadowing is legal when the inner variable stays contained within its own scope without conflicting with the outer variable's rules.
+    SCENARIO A: let shadows let (Block Scope)
+    This is the most common form. The inner x only exists inside the block {}.
+    Ex:
+    let x = 10; // Outer
+    {
+        let x = 20; // Inner (Shadows outer x)
+        console.log(x); // Output: 20
+    }
+    console.log(x); // Output: 10
+
+    SCENARIO B: let shadows var
+    This is allowed. The let is strictly bound to the block, so it doesn't care about the var outside.
+    Ex:
+    var a = 100;
+    {
+        let a = 200; // Legal
+        console.log(a); // 200
+    }
+
+    SCENARIO C: var shadows let (Function Scope Only)
+    This works only if the var is inside a function. The function acts as a solid wall that var cannot escape.
+    Ex:
+    let b = "Outer";
+    function myFunc() {
+        var b = "Inner"; // Legal (Function boundary)
+        console.log(b);
+    }
+
+2. ILLEGAL SHADOWING : Shadowing becomes illegal when a var variable in a block scope tries to shadow a let or const variable in the outer scope.
+The Rule: You cannot declare a var inside a block scope (like if, for, or plain {}) if it shares a name with a let or const in the outer scope.
+    Ex:
+    let a = 10; 
+    {
+        var a = 20; // 🔴 SyntaxError: Identifier 'a' has already been declared
+    }
+    Why is this Illegal?
+    1 - var Hoisting: var ignores block scopes (like {}). It tries to hoist itself to the top of the closest function or global scope.
+    2 - The Collision: When var a tries to hoist out of the block {}, it lands in the same scope where let a is defined.
+    3 - The Violation: JavaScript forbids re-declaring a let variable in the same scope.
