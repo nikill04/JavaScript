@@ -1,10 +1,27 @@
-function makeUser() {
-//     return {
-//         name : "John",
-//         ref: this,
-//     };
-// }
+console.log("start");
+console.log("This is star")
+console.log("finish")
 
-// let user7 = makeUser();
+// Async Code
+console.log("start");
+setTimeout(() => {
+    console.log("I am a star")
+}, 0);
+console.log("Finish");
 
-// console.log(user7.ref.name); // -> ?
+// JS is single threaded language, it executes synchronous code first and then comes to asyncode(Ex : setTimeout(), )
+
+
+
+console.log("start");
+function importantAction(username) {
+    setTimeout(() => {
+        return `Subscribe to ${username}`;
+    }, 1000);
+}
+
+const message = importantAction("NV");
+
+console.log(message); // undefined, because this function is acting as an asynchronous function, this won't return anything immediately. So, this will print undefined.
+
+console.log("stop");
