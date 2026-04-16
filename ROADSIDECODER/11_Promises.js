@@ -175,3 +175,174 @@
 
 
 
+// console.log("start");
+
+// function importantAction(username) {
+//     return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//             resolve(`Subscribe to ${username}`);
+//         },1000);
+//     });
+// }
+
+// function likeTheVideo(video) {
+//     return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//             resolve(`Like the ${video} video`);
+//         }, 1000);
+//     });
+// }
+
+// function shareTheVideo(video) {
+//     return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//             resolve(`Share the ${video} video`);
+//         }, 1000);
+//     });
+// }
+
+
+// importantAction("Roadside Coder")
+//     .then((res) => {
+//         console.log(res);
+
+//         likeTheVideo("JS Interview Questions").then((res) => {
+//             console.log(res);
+
+//             shareTheVideo("JS Interview Questions").then((res) => {
+//                 console.log(res);
+//             })
+//         })
+//     })
+//     .catch((err) => console.log(err));
+// // The above is much more cleaner, but it is still forming that pyramid like structure.
+
+// // To overcome that, we can use promises chaining.
+// importantAction("Roadside Coder") 
+//     .then((res) => {
+//         console.log(res);
+//         return likeTheVideo("JS Interview Questions"); // returning a promise
+//     })
+//     .then((res) => {
+//         console.log(res);
+//         return shareTheVideo("JS Interview Questions");
+//     })
+//     .then((res) => {
+//         console.log(res);
+//     })
+//     .catch((err) => console.log(err));
+// // But the above is also looking a pretty length way to do it.
+
+ 
+// // We can use PROMISE COMBINATORS(These helps us to execute more than one promise at one time and then return the result accordinly)
+
+// // Promise.all (if we provide multiple promises to this, then it's gonna run all of the promises in paralle and at the end it returns an array of all the fulfilled promises. Even if one promise fails then it fails all the promise.all and returns the first failed promise)
+// Promise.all([
+//     importantAction("Roadside Coder"),
+//     likeTheVideo("JS Interview Questions"),
+//     shareTheVideo("JS Interview Questions"),
+// ])
+//     .then((res) => {
+//         console.log(res);
+//     })
+//     .catch((err) => {
+//         console.log('error: Promises failed', err)
+//     })
+// // Try with reject instead of resolve in one or more of the above three funtions
+
+// // Promise.race (it works similar to Promise.all, but it returns only one promise i.e., that promise which executes first, either it can be resolved one or rejected one, it only cares about the first one)
+// Promise.race([
+//     importantAction("Roadside Coder"),
+//     likeTheVideo("JS Interview Questions"),
+//     shareTheVideo("JS Interview Questions"),
+// ])
+//     .then((res) => {
+//         console.log(res);
+//     })
+//     .catch((err) => {
+//         console.log("Error: Promises failed", err);
+//     })
+// // Try also with reject instead of resolve in one or more of the above three funtions and also with different times
+
+// // Promise.allSettled (Unlike Promise.all it returns an array of ALL the returned promises even if some of them gets failed.)
+// Promise.allSettled([
+//     importantAction("Roadside Coder"),
+//     likeTheVideo("JS Interview Questions"),
+//     shareTheVideo("JS Interview Questions"),
+// ])
+//     .then((res) => {
+//         console.log(res);
+//     })
+//     .catch((err) => {
+//         console.log("Error: Promises failed", err);
+//     })
+// // Try with reject instead of resolve in one or more of the above three funtions
+
+// // Promise.any (This one returns only the first fulfilled promise, if all gets failed then only it throws an error(Error: Promises failed AggregateError: All promises were rejected))
+// Promise.any([
+//     importantAction("Roadside Coder"),
+//     likeTheVideo("JS Interview Questions"),
+//     shareTheVideo("JS Interview Questions"),
+// ])
+//     .then((res) => {
+//         console.log(res);
+//     })
+//     .catch((err) => {
+//         console.log("Error: Promises failed", err);
+//     })
+// // Try also with reject instead of resolve in one or more of the above three funtions and also with different times
+
+
+// // async - await
+// const result = async() => {
+//     try {
+//         const message1 = await importantAction("Roadside Coder");
+//         console.log(message1);
+
+//         const message2 = await likeTheVideo("JS Interview Questions");
+//         console.log(message2);
+
+//         const message3 = await shareTheVideo("JS Interview Questions");
+//         console.log(message3);
+//     } catch (error) {
+//         console.log("Promises Failed", error);
+//     }
+// };
+// // Try also with reject instead of resolve in one or more of the above three funtions and also with different times
+
+// result();
+
+
+// console.log("stop");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Q1 : What's the Output?
+console.log("start");
+
+const promise1 = new Promise((resolve, reject) => {
+    console.log(1);
+    resolve(2);
+});
+
+promise1.then((res) => {
+    console.log(res);
+})
+
+console.log("end");
+/* O/P :
+start
+1
+end
+2 */

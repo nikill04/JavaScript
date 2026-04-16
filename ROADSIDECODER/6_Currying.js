@@ -109,7 +109,7 @@ console.log(sum2(10)(5)(15)); // 30
 
 
 
-// Q5 : Manipulating DOM
+// // Q5 : Manipulating DOM
 // function updateElementText(id) {
 //     return function (content) {
 //         document.querySelector("#" + id).textContent = content;
@@ -151,3 +151,25 @@ console.log(totalSum(1)(2)(3)(4)); // 10
 console.log(totalSum(1, 2)(3, 4)); // 10
 console.log(totalSum(1, 2, 3, 4)); // 10
 console.log(totalSum(1)(2, 3, 4)); // 10
+
+
+
+// const finalSum = (a, b, c, d) => a + b + c + d;
+
+// const curryFunc = (func) => {
+//     return function curriedFunc(...args) {
+//         if(args.length >= func.length) {
+//             return func(...args);
+//         }
+//         else {
+//             return function(...next) {
+//                 return curriedFunc(...args, ...next);
+//             }
+//         }
+//     }
+// }
+
+// console.log(curryFunc(finalSum)(1)(2)(3)(4));
+// console.log(curryFunc(finalSum)(1, 2)(3)(4));
+// console.log(curryFunc(finalSum)(1, 2, 3)(4));
+// console.log(curryFunc(finalSum)(5, 2, 3, 4));

@@ -20,7 +20,7 @@ function sayHello2(age, profession) {
     return "Hello " + this.name + " is " + age + " and works as a " + profession;
 }
 
-console.log(sayHello2.apply(obj2, [25, "Engineer"])); 
+console.log(sayHello2.apply(obj2, [25, "Engineer"]));  // Hello Piyush is 25 and works as a Engineer
 
 
 
@@ -70,9 +70,9 @@ var person2 = {
 
 var person3 = { age : 24 };
 console.log(person2.getAge()); // -> 20, because here getAge is invoked as a method of person2 object, so 'this' inside getAge will refer to person2 object, which has an age property with value 20.
-console.log(person2.getAge.call(person3)); // -> 24, because here we are using call to invoke getAge function with person3 object, that function will now point to person3 object, so 'this' inside getAge will refer to person3 object.
-console.log(person2.getAge.apply(person3)); 
-console.log(person2.getAge.bind(person3)()); 
+console.log(person2.getAge.call(person3));   // -> 24, because here we are using call to invoke getAge function with person3 object, that function will now point to person3 object, so 'this' inside getAge will refer to person3 object.
+console.log(person2.getAge.apply(person3));  // -> 24
+console.log(person2.getAge.bind(person3)()); // -> 24
 
 
 
@@ -207,14 +207,14 @@ function printAnimals(i) {
 
 
 
-// Q8 : Append and array to another array
+// Q8 : Append an array to another array
 const array1 = ["a", "b"];
 const array2 = [0, 1, 2];
 // We can use .concatenate method to append array2 to array1 but it will return a new array and will not modify the original array1.
 
-// array1.push(5); // array1 is now ["a", "b"]
+// array1.push(5); // array1 is now ["a", "b", 5]
 
-// array1.push(array2); // array1 is now ["a", "b", [0, 1, 2]]
+// array1.push(array2); // array1 is now ["a", "b", 5, [0, 1, 2]]
 
 array1.push.apply(array1, array2); // array1 is now ["a", "b", 0, 1, 2]
 console.log(array1);
@@ -355,22 +355,22 @@ callerFunction(); // Output: "Blue" (or undefined)       */
 
 
 // Q13 : Partial application for login function
-// function checkPassword2(ok, fail) {
-//     let password = prompt("Password?", "");
-//     if(password === "rockstar") ok();
-//     else fail();
-// }
+function checkPassword2(ok, fail) {
+    let password = prompt("Password?", "");
+    if(password === "rockstar") ok();
+    else fail();
+}
 
-// let user3 = {
-//     name: "Richard",
+let user3 = {
+    name: "Richard",
 
-//     login(result) {
-//         console.log(this.name + (result ? " login successful" : " login failed"));
-//     }, 
-// };
+    login(result) {
+        console.log(this.name + (result ? " login successful" : " login failed"));
+    }, 
+};
 
-// // checkPassword2(?, ?);
-// checkPassword2(user3.login.bind(user3, true), user3.login.bind(user3, false)); // First one is acting as ok callback function and second one is acting as fail callback function. 
+// checkPassword2(?, ?);
+checkPassword2(user3.login.bind(user3, true), user3.login.bind(user3, false)); // First one is acting as ok callback function and second one is acting as fail callback function. 
 
 
 
@@ -467,7 +467,7 @@ console.log(newFunc2("$", 500000000));
 
 const newFunc3 = purchaseCar.bind(car1, "$");
 console.log(newFunc3(500000000)); 
-
+// All the above work on bind.
 
 // Creating Polyfill for bind method
 Function.prototype.myBind = function(context = {}, ...args) {

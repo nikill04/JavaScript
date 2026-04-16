@@ -203,7 +203,6 @@ function multiply2(...nums) { // Here, it is known as spread operator in the fun
 }   
 var arr2 = [5, 6];
 
-multiply2.apply(...arr2); 
 
 
 
@@ -223,25 +222,25 @@ fn(5, 6, 3, 7, 8, 9);
 
 
 
-// Q12 - Callback Function
-// A callback function is a function passed into another function as an argument, which is then invoked inside the outer function to complete some kind of routing or action.
-// Ex - 1
-function greeting(name) {
-    alert('Hello ' + name);
-}
+// // Q12 - Callback Function
+// // A callback function is a function passed into another function as an argument, which is then invoked inside the outer function to complete some kind of routing or action.
+// // Ex - 1
+// function greeting(name) {
+//     alert('Hello ' + name);
+// }
 
-function processUserInput(callback) {
-    var name = prompt('Please enter your name.');
-    callback(name);
-}
+// function processUserInput(callback) {
+//     var name = prompt('Please enter your name.');
+//     callback(name);
+// }
 
-processUserInput(greeting);
+// processUserInput(greeting);
 
-// Ex - 2
-document.addEventListener('click', function(params) {
+// // Ex - 2
+// document.addEventListener('click', function(params) {
     
-});
-// here the second argument is a callback function.
+// });
+// // here the second argument is a callback function.
 
 
 

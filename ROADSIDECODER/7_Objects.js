@@ -153,6 +153,7 @@ const settings = {
 }
 
 const data = JSON.stringify(settings, ["level", "health"]); // The second argument of JSON.stringify() is a replacer, which can be an array of strings that specifies which properties should be included in the resulting JSON string. In this case, only the "level" and "health" properties will be included in the JSON string.
+console.log(data);
 // Output: {"level":19,"health":90}
 
 
@@ -378,7 +379,7 @@ objClone1.name = "Piyush";
 const objClone2 = JSON.parse(JSON.stringify(user6)); // This is a common way to create a deep copy of an object. It converts the object to a JSON string and then parses it back to an object. However, this method has some limitations, such as it does not work with functions, undefined, or symbols, and it can also cause issues with circular references.
 objClone2.name = "Surya";
 
-const objClone3 = { ... user6 }; // The spread operator also creates a shallow copy of the object. So, if there are nested objects, they will still be referenced in the new object.
+const objClone3 = { ...user6 }; // The spread operator also creates a shallow copy of the object. So, if there are nested objects, they will still be referenced in the new object.
 objClone3.name = "Venky";
 
 console.log(user6, objClone1, objClone2, objClone3); // { name: 'Nikhil', age: 24 } { name: 'Piyush', age: 24 } { name: 'Surya', age: 24 } { name: 'Venky', age: 24 }

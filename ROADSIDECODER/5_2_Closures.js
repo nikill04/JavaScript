@@ -86,31 +86,6 @@ sayHello("John"); // Output: "Hello!"
 sayHello(1, 2, 3, 4, 5); // Output: "Hello!"
 
 
-
-2. What find(6) is actually doing (and not doing)
-If you look closely at the console output you provided, there is a very important detail.
-
-Gemini said
-It is completely normal to find this confusing when you are just starting with JavaScript. The language has specific rules about how functions handle arguments and memory that are not always obvious at first glance.
-
-Let's break down exactly what is happening in your code step-by-step, addressing your specific questions without using any analogies.
-
-1. Why find(6) does not throw an error
-In many programming languages, if a function is defined to take zero parameters, passing an argument to it will cause an error. JavaScript is different.
-
-JavaScript does not enforce a match between the number of parameters defined and the number of arguments passed. When you call find(6), JavaScript looks at the find function. The find function expects zero parameters (function find() { ... }). When you pass 6 to it, JavaScript simply ignores the 6. It executes the code inside find exactly as if you had called find().
-
-Here is a simpler example to demonstrate this behavior:
-
-JavaScript
-function sayHello() {
-    console.log("Hello!");
-}
-
-sayHello("John"); // Output: "Hello!"
-sayHello(1, 2, 3, 4, 5); // Output: "Hello!"
-In both cases, JavaScript ignores the extra arguments and executes the function without throwing an error.
-
 2. What find(6) is actually doing (and not doing)
 If you look closely at the console output you provided, there is a very important detail.
 
@@ -119,13 +94,9 @@ Notice that the numbers 36 and 2500 only appear after the second set of timers. 
 Here is the exact sequence of events when you execute find(6):
 
     1. You call find(6). The 6 is ignored.
-
     2. The find function runs. It creates an empty array a.
-
     3. It runs a loop 1,000,000 times, filling the array a with squared numbers. This takes about 11.821 milliseconds.
-
     4. It reaches the return statement. It returns a new, unexecuted function: function (index) { console.log(a[index]); }.
-    
     5. The find function finishes. Because you did not assign the returned function to a variable, the returned function is immediately discarded.
     (the find function is returning the inner function. It does not ignore the return statement. The issue is not with the find function sending the value; the issue is that your code is not catching it.
 

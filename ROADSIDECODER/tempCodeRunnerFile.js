@@ -1,27 +1,9 @@
-console.log("start");
-console.log("This is star")
-console.log("finish")
 
-// Async Code
-console.log("start");
-setTimeout(() => {
-    console.log("I am a star")
-}, 0);
-console.log("Finish");
-
-// JS is single threaded language, it executes synchronous code first and then comes to asyncode(Ex : setTimeout(), )
-
-
-
-console.log("start");
-function importantAction(username) {
-    setTimeout(() => {
-        return `Subscribe to ${username}`;
-    }, 1000);
+// Q11 : Bind Chaining
+function f() {
+    console.log(this.name);
 }
 
-const message = importantAction("NV");
+f = f.bind({ name : "Agarwal" }).bind({ name : "Zen" });
 
-console.log(message); // undefined, because this function is acting as an asynchronous function, this won't return anything immediately. So, this will print undefined.
-
-console.log("stop");
+f(); // -> Agarwal, because the first bind locks this to { name : "Agarwal" }, and the second bind does not change it because once a function is bound, it cannot be re-bound. So, there's no bind chaining.

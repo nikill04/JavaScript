@@ -46,7 +46,7 @@ console.log(names3);
 
 
 
-// Question 6 - Return total marks of studnets with marks greater than 60 after 20 marks have been added to those who scored less than 60
+// Question 6 - Return total marks of students with marks greater than 60 after 20 marks have been added to those who scored less than 60
 const totalMarks = students.map((stu) => {
     if(stu.marks < 60) {
         stu.marks += 20;

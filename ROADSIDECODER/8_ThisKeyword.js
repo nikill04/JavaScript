@@ -152,7 +152,21 @@ function makeUser2() {
 }
 
 const user8 = makeUser2();
+console.log(user8)             // -> { name: 'John', ref: [Function: ref] }
+console.log(user8.ref())       // -> { name: 'John', ref: [Function: ref] }
+console.log(user8.ref)         // -> [Function: ref]
 console.log(user8.ref().name); // -> John
+/*
+What is ref: [Function: ref]?
+When you see [Function: ref] in your console, you are looking at a Data Type indicator.
+
+    -> ref: This is the key (property name) inside your object.
+
+    -> Function: This tells you the type of data stored at that key. Just as name: "John" tells you the type is a String, ref: [Function] tells you the type is a Function.
+
+    -> : ref: This is the internal name of the function.
+
+When you log user8.ref (without parentheses), you are asking JavaScript: "Show me the value stored in this variable." JavaScript shows you the function's definition rather than running it. It is a reference to a block of code sitting in memory.          */
 
 
 

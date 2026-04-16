@@ -1,6 +1,6 @@
 // 1.
 // What is Lexical Scope?
-// Lexical scope is a type of scope that is determined by the physical structure of the code. In JavaScript, functions are lexically scoped, which means that they have access to variables that are defined in their outer scope. This is also known as "static scope". Tje reverse is not true.
+// Lexical scope is a type of scope that is determined by the physical structure of the code. In JavaScript, functions are lexically scoped, which means that they have access to variables that are defined in their outer scope. This is also known as "static scope". The reverse is not true.
 
 var username = "RoadsideCoder";
 
@@ -10,7 +10,7 @@ function local() {
     console.log(username);
 }
 
-local();
+local();  // RoadsideCoder
 
 
 
@@ -26,7 +26,7 @@ function subscribe() {
     displayName();
 }
 
-subscribe();
+subscribe();  // Roadside Coder
 
 
 
@@ -44,6 +44,7 @@ function makeFunc() {
 var myFunc = makeFunc();   // This is returning the inner function displayName.
 myFunc(); // "Mozilla"
 
+makeFunc()  // This Does nothing.
 // We can also call the displayName function directly by writing
 makeFunc()(); // "Mozilla"
 

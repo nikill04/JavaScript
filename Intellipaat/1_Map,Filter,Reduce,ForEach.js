@@ -103,6 +103,14 @@ const flat = matrix.reduce((acc, curr) => {
 
 console.log(flat); // [1, 2, 3, 4, 5, 6]
 
+// OR
+const flat2 = matrix.reduce((acc, curr) => {
+  acc.push(...curr);  // not return acc.push(...curr), if we do that, it will return the lenght of the array after the first iteration, for next iteration we would do .push for that length which is a number, so, it will throw an error.
+  return acc;
+}, []);
+
+console.log(flat2);
+
 
 // Scenario 3: Counting Frequency (Hash Map) Count how many times each item appears.
 const fruits = ["apple", "banana", "apple", "orange", "banana", "apple"];
@@ -159,25 +167,6 @@ Think of it as a contract:
 
 The "Handshake"
 To understand callback(this[i], i, this), you must look at two sides: the Definition (what you write) and the Execution (what the polyfill does).*/
-// Side A: The User's Code (Definition) You write a function that expects specific inputs (arguments).
-// You define this function:
-const myLogic = (item, index) => { 
-  return item * 2; 
-};
-// You pass it to map:
-[10, 20].myMap(myLogic);
-// Side B: The Polyfill Code (Execution) The polyfill receives your function as a variable named callback. It then executes it inside a loop.
-// Inside the polyfill
-// 'this' is [10, 20]
-// 'i' is the loop counter (0, then 1)
-
-// When i = 0:
-callback(10, 0, [10, 20]); 
-// This effectively runs: myLogic(10, 0)
-
-/* When we write a polyfill for Array methods, we are attaching a new function to Array.prototype. inside this function:
-=> "this" refers to the array the method is called on.
-=> "callback" refers to the function the user passed in.       */
 
 /* A. Polyfill for Map (.myMap)
 Goal: Transform every element in an array and return a new array of the same size.
@@ -201,9 +190,35 @@ Array.prototype.myMap = function(callback) {
   return output; // Step 5
 };
 
+
+// Side A: The User's Code (Definition) You write a function that expects specific inputs (arguments).
+// You define this function:
+const myLogic = (item, index) => { 
+  return item * 2; 
+};
+// You pass it to map:
+[10, 20].myMap(myLogic);
+// Side B: The Polyfill Code (Execution) The polyfill receives your function as a variable named callback. It then executes it inside a loop.
+// Inside the polyfill
+// 'this' is [10, 20]
+// 'i' is the loop counter (0, then 1)
+
+// When i = 0:
+// callback(10, 0, [10, 20]); 
+// This effectively runs: myLogic(10, 0)
+
+/* When we write a polyfill for Array methods, we are attaching a new function to Array.prototype. inside this function:
+=> "this" refers to the array the method is called on.
+=> "callback" refers to the function the user passed in.       */
+
+
 // Test
 const arr = [1, 2, 3];
-const doubled2 = arr.myMap((num) => num * 2); 
+const doubled2 = arr.myMap((num) => num * 2); /*  Here only one argument is being passed to the callback() function in the above .myMap prototype but no problem because 
+
+Because JavaScript is very forgiving when it comes to function arguments.
+  -> If you pass more arguments to a function than it asks for, JavaScript simply ignores the extra ones.
+  -> If you pass fewer arguments, the missing ones just become undefined.                 */
 console.log(doubled2); // [2, 4, 6]
 
 
@@ -328,9 +343,9 @@ const result2 = nums7.map(x => x * 2)      // [2, 4, 6, 8]
 
 console.log(result2); // [6, 8]
 
-// ❌ ForEach Chaining (CRASH)
-const nums8 = [1, 2, 3, 4];
+// // ❌ ForEach Chaining (CRASH)
+// const nums8 = [1, 2, 3, 4];
 
-const result3 = nums8
-  .forEach(x => x * 2) // Returns undefined
-  .filter(x => x > 5); // 🔴 Error: Cannot read property 'filter' of undefined
+// const result3 = nums8
+//   .forEach(x => x * 2) // Returns undefined
+//   .filter(x => x > 5); // 🔴 Error: Cannot read property 'filter' of undefined
