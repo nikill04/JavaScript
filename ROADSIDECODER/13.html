@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Propagation</title>
+    <link rel="stylesheet" href="13_style.css">             
+</head>
+<body>
+    <!-- 
+    <div>
+        <h1>
+            This is Event Propagation Video <br>
+            Be Faithful
+        </h1>
+    </div>
+    
+
+    <div>
+        DIV
+        <form action="">
+            FORM
+            <button>BUTTON</button>
+        </form>
+    </div>                   -->
+    <!-- 
+    right now, when i am clicking the button, first button alert then form alert is being shown, but no div alert, when i click form, then form alert only no div alert, even when i click the second div directly no div alert.
+    but when i click the upper or first div then div alert is working, what is happening 
+    
+    When you use document.querySelector("div"), JavaScript searches the DOM from top to bottom and returns only the first element that matches the selector.
+    
+    You had two <div> elements. The first one contained the <h1>, and the second one contained the <form>. Your script only selected the first one. Because the second <div> (the parent of your form) never actually had an event listener attached to it, nothing happened when the event "bubbled" up to it.    
+        
+    For now testing use the below html or else you can attach an id for more specificity.       -->
+
+    <!-- Q1 - Q5 -->
+    <h1>
+        This is Event Propagation Video <br>
+        Be Faithful
+    </h1>
+
+    <div>
+        DIV
+        <form action="">
+            FORM
+            <button>*BUTTON*</button>
+        </form>
+    </div>    
+    
+    
+
+
+
+    <!-- Q6 -->
+    <!-- <h1>
+        This is Event Propagation Video <br>
+        Be Faithful
+    </h1>
+    
+     <div class="products">
+        <span id="testingID" class="mobile"><b>mobile</b></span>
+        <span class="Headphone earphone">Headphone</span>
+        <span class="laptop">laptop</span>
+        <span class="speaker">speaker</span>
+        <span class="USB Dock">USB Dock</span>
+        <span class="Tripod">Tripod</span>
+     </div> -->
+
+
+
+
+
+    <!-- Q7 -->
+    <!-- <h1>
+        This is Event Propagation Video <br>
+        Be Faithful
+    </h1>
+
+    <button class="modalButton">open modal</button>
+    <div class="modalContainer">
+        <div class="modal">Modal Content</div>
+    </div> -->
+
+
+
+
+
+    <script src="13_EventPropagation.js"></script>
+</body>
+</html>

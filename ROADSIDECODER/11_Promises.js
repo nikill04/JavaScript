@@ -13,7 +13,7 @@
 // }, 0);
 // console.log("Finish");
 
-// // JS is single threaded language, it executes synchronous code first and then comes to asyncode(Ex : setTimeout(), ), if for ex, our setTimeout takes 0ms, it will execute last.
+// // JS is single threaded language, it executes synchronous code first and then comes to asyncode(Ex : setTimeout(), ), if for ex, even though our setTimeout takes 0ms, it will execute last.
 
 
 
